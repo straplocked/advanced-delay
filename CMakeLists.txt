@@ -80,9 +80,9 @@ if(HAS_CLAP)
     )
 endif()
 
-# JUCE signs the VST3 and the AU for use on this Mac. Do the same for the rest.
+# Sign every format for use on this Mac. JUCE signs only what it installs.
 if(APPLE)
-    foreach(format IN ITEMS CLAP Standalone)
+    foreach(format IN ITEMS VST3 AU CLAP Standalone)
         if(TARGET AdvancedDelay_${format})
             add_custom_command(TARGET AdvancedDelay_${format} POST_BUILD
                 COMMAND codesign --force --sign - "$<TARGET_BUNDLE_DIR:AdvancedDelay_${format}>"

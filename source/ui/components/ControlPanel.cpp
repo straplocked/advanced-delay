@@ -199,9 +199,9 @@ void ControlPanel::resized()
             knob->setBounds (row.removeFromLeft (knobWidth));
         row.removeFromLeft (gap);
     };
-    const auto placeCombos = [&] (int width, juce::ComboBox& a, juce::Label& labelA, juce::ComboBox& b, juce::Label& labelB)
+    const auto placeCombos = [&] (int comboWidth, juce::ComboBox& a, juce::Label& labelA, juce::ComboBox& b, juce::Label& labelB)
     {
-        auto column = row.removeFromLeft (width).withSizeKeepingCentre (width, 92);
+        auto column = row.removeFromLeft (comboWidth).withSizeKeepingCentre (comboWidth, 92);
         labelA.setBounds (column.removeFromTop (16));
         a.setBounds (column.removeFromTop (24));
         column.removeFromTop (12);
