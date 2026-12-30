@@ -143,6 +143,7 @@ HeaderToolbar::HeaderToolbar (AdvancedDelayProcessor& p)
     compactButton.onClick = [this] { if (onCompactChanged) onCompactChanged (compactButton.getToggleState()); };
 
     setupIconButton (viewButton, "header.view");
+    setupIconButton (allButton, "header.all");
     viewButton.onClick = [this] { if (onViewClicked) onViewClicked (viewButton); };
 
     updateABText();
@@ -204,12 +205,15 @@ void HeaderToolbar::resized()
 
     bounds.removeFromLeft (8);
 
-    // === Right side: Mini, View, MIDI, Bypass ===
+    // === Right side: Mini, View, All, MIDI, Bypass ===
     auto compactArea = bounds.removeFromRight (36);
     compactButton.setBounds (compactArea.withHeight (btnH).withCentre (compactArea.getCentre()));
     bounds.removeFromRight (4);
     auto viewArea = bounds.removeFromRight (38);
     viewButton.setBounds (viewArea.withHeight (btnH).withCentre (viewArea.getCentre()));
+    bounds.removeFromRight (4);
+    auto allArea = bounds.removeFromRight (28);
+    allButton.setBounds (allArea.withHeight (btnH).withCentre (allArea.getCentre()));
     bounds.removeFromRight (4);
     auto midiArea = bounds.removeFromRight (36);
     midiLearnButton.setBounds (midiArea.withHeight (btnH).withCentre (midiArea.getCentre()));

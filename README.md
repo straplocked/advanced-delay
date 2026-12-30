@@ -27,6 +27,7 @@ A delay plugin built with [JUCE 8](https://juce.com/), with two halves. The firs
 - **No latency**
 - **Undo, A/B, MIDI learn, Mini view, resizable window, help on hover**
 - **Track link:** shares its spectrum, so Advanced EQ and Advanced MB can show where tracks mask each other
+- **[All plugins in one window](https://github.com/straplocked/pfs-core/blob/main/docs/all-plugins.md):** see and change the Advanced plugins of every track from here
 
 ![Dragging time and feedback](docs/images/echo-drag.gif)
 
