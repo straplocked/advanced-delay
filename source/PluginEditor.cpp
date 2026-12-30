@@ -57,6 +57,7 @@ AdvancedDelayEditor::AdvancedDelayEditor (AdvancedDelayProcessor& p)
     fullHeight = saved.y > 0 ? juce::jlimit (kMinHeight, kMaxHeight, saved.y) : Constants::kDefaultEditorHeight;
     setContentSize (saved.x > 0 ? saved.x : Constants::kDefaultEditorWidth, fullHeight);
     compactAttachment.sendInitialUpdate();
+    addAllPlugins (p.getTrackLink(), ColourPalette::clashColours(), headerToolbar.getAllButton(), headerToolbar, helpOverlay);
     startTimerHz (Constants::kUITimerHz);
 }
 

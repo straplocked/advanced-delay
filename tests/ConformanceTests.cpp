@@ -11,6 +11,7 @@
 #include <pfs_test/Presets.h>
 #include <pfs_test/TrackLink.h>
 #include <pfs_test/Window.h>
+#include <pfs_test/AllPlugins.h>
 #include "PluginProcessor.h"
 #include "parameters/ParameterIDs.h"
 
@@ -88,3 +89,4 @@ static pfs::test::ConformanceTests conformanceTests (makeConfig());
 static pfs::test::TrackLinkTests<AdvancedDelayProcessor> trackLinkTests ("AdvancedDelay");
 static pfs::test::PresetTests<AdvancedDelayProcessor> presetTests ("AdvancedDelay", "feedback");
 static pfs::test::WindowTests<AdvancedDelayProcessor> windowTests ("AdvancedDelay");
+static pfs::test::AllPluginsTests<AdvancedDelayProcessor> allPluginsTests ("AdvancedDelay");

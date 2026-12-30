@@ -31,10 +31,20 @@ AdvancedDelayProcessor::AdvancedDelayProcessor()
     {
         parameterUndo->performAsOneStep (change);
     });
+
+    pfs::SettingsPublisher::Plugin plugin;
+    plugin.controls = { ParamIDs::kMix, ParamIDs::kFeedback, ParamIDs::kTimeL, ParamIDs::kDivL, ParamIDs::kSync,
+                        ParamIDs::kRouting, ParamIDs::kLowCut, ParamIDs::kHighCut, ParamIDs::kWidth, ParamIDs::kDuck,
+                        ParamIDs::kDrive, ParamIDs::kOutputGain };
+    plugin.shortNames = { "", "", "Time", "Note", "", "", "", "", "", "", "", "Output" };
+    plugin.bypass = ParamIDs::kBypass;
+    plugin.hostTrack = &hostTrack;
+    settingsPublisher = std::make_unique<pfs::SettingsPublisher> (trackLink, apvts, undoManager, presetManager, plugin);
 }
 
 AdvancedDelayProcessor::~AdvancedDelayProcessor()
 {
+    settingsPublisher.reset();
     presetManager.setUndoableChangeHandler (nullptr);
     parameterUndo.reset();
 }
